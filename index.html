@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GUIA DO JOVEM - CRJ • Spotify</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Spotify:wght@400;500&amp;display=swap');
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .spotify-green {
+            color: #1DB954;
+        }
+        
+        .track-row:hover {
+            background-color: #282828;
+        }
+        
+        .track-row.playing {
+            background-color: #282828;
+            color: #1DB954;
+        }
+        
+        .sidebar-link {
+            transition: all 0.2s;
+        }
+        
+        .sidebar-link:hover {
+            color: #fff;
+            background-color: #282828;
+        }
+        
+        .bottom-player {
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5);
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: #1DB954;
+            width: 42%;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body class="bg-[#121212] text-white overflow-hidden h-screen flex flex-col">
+
+    <div class="flex flex-1 overflow-hidden">
+        
+        <!-- SIDEBAR -->
+        <div class="w-72 bg-black flex flex-col border-r border-white/10">
+            <!-- Logo -->
+            <div class="px-6 pt-8 pb-6 flex items-center gap-3">
+                <div class="w-10 h-10 bg-[#1DB954] rounded-full flex items-center justify-center text-black text-3xl">🔥</div>
+                <div>
+                    <h1 class="text-3xl font-black tracking-tighter">GUIA DO JOVEM</h1>
+                    <p class="text-[#1DB954] text-sm -mt-1 font-medium">CRJ</p>
+                </div>
+            </div>
+
+            <!-- Navegação -->
+            <nav class="flex-1 px-3">
+                <a href="#" onclick="scrollToTop()" class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-[#b3b3b3] font-medium">
+                    🏠 <span>Início</span>
+                </a>
+                <a href="#" onclick="document.getElementById('tracklist').scrollIntoView({behavior:'smooth'})" class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-[#b3b3b3] font-medium">
+                    🔎 <span>Buscar episódios</span>
+                </a>
+                <a href="#" class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-[#b3b3b3] font-medium">
+                    📚 <span>Sua Biblioteca</span>
+                </a>
+
+                <div class="mt-8 px-4">
+                    <div class="flex items-center justify-between text-xs uppercase tracking-widest text-[#b3b3b3]">
+                        <span>Playlists</span>
+                        <span class="text-lg leading-none">+</span>
+                    </div>
+                </div>
+
+                <div onclick="scrollToTop()" class="mt-4 mx-3 px-4 py-3 bg-[#282828] rounded-lg flex items-center gap-3 cursor-pointer hover:bg-[#3f3f3f]">
+                    <div class="w-12 h-12 bg-gradient-to-br from-[#1DB954] to-black rounded-md flex items-center justify-center text-4xl">📼</div>
+                    <div>
+                        <div class="font-semibold">Guia do Jovem - CRJ</div>
+                        <div class="text-xs text-[#b3b3b3]">10 episódios • Articulação</div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Rodapé sidebar -->
+            <div class="p-6 text-xs text-[#b3b3b3]">
+                DESENVOLVIDO PELA ARTICULAÇÃO
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="flex-1 flex flex-col">
+            
+            <!-- Top Bar -->
+            <div class="h-14 bg-[#121212] border-b border-white/10 flex items-center px-8 justify-between z-10">
+                <div class="flex items-center gap-6">
+                    <button onclick="history.back()" class="w-8 h-8 bg-black/70 hover:bg-black rounded-full flex items-center justify-center">←</button>
+                    <button onclick="history.forward()" class="w-8 h-8 bg-black/70 hover:bg-black rounded-full flex items-center justify-center">→</button>
+                </div>
+                
+                <div class="bg-[#282828] text-sm px-6 py-2 rounded-full w-96 text-center text-[#b3b3b3]">
+                    Guia do Jovem no CRJ – 10 episódios
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-[#535353] rounded-full flex items-center justify-center text-xs font-bold">JD</div>
+                </div>
+            </div>
+
+            <!-- Scrollable Area -->
+            <div class="flex-1 overflow-auto pb-28" id="main-scroll">
+                
+                <!-- Playlist Header -->
+                <div class="h-80 bg-gradient-to-b from-[#1DB954]/30 to-[#121212] p-8 flex items-end">
+                    <div class="flex gap-8 items-end">
+                        <!-- Capa -->
+                        <div class="w-60 h-60 bg-gradient-to-br from-[#1DB954] via-black to-[#121212] shadow-2xl flex items-center justify-center text-[120px] border-8 border-white/10">
+                            🔥
+                        </div>
+                        
+                        <div>
+                            <p class="uppercase text-xs tracking-widest mb-1">Guia oficial • Política pública</p>
+                            <h1 class="text-7xl font-black tracking-tighter mb-2">GUIA DO JOVEM - CRJ</h1>
+                            <p class="text-xl max-w-md text-[#b3b3b3]">
+                                Como participar, cobrar e melhorar o CRJ na prática.<br>
+                                10 episódios • Direto ao ponto.
+                            </p>
+                            <div class="mt-6 flex items-center gap-4 text-sm">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-7 h-7 bg-[#1DB954] rounded-full"></div>
+                                    <span class="font-medium">Articulação</span>
+                                </div>
+                                <span class="text-[#b3b3b3]">•</span>
+                                <span class="text-[#b3b3b3]">2026</span>
+                                <span class="text-[#b3b3b3]">•</span>
+                                <span class="font-medium">10 episódios</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botão Play Grande -->
+                <div class="px-8 -mt-6 relative z-10">
+                    <button onclick="playAll()" 
+                            class="w-16 h-16 bg-[#1DB954] hover:scale-105 transition-transform rounded-full flex items-center justify-center text-5xl text-black shadow-xl">
+                        ▶
+                    </button>
+                </div>
+
+                <!-- Lista de Episódios (Tracklist) -->
+                <div class="px-8 pt-10" id="tracklist">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="text-xs text-[#b3b3b3] border-b border-white/10">
+                                <th class="w-12 py-4 text-left">#</th>
+                                <th class="py-4 text-left">TÍTULO</th>
+                                <th class="w-24 py-4 text-right">DURAÇÃO</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-lg divide-y divide-white/10">
+                            <tr onclick="playTrack(1, 'ENTENDA: O CRJ NÃO É FAVOR — É DIREITO')" class="track-row cursor-pointer h-16">
+                                <td class="pl-4 font-medium text-[#b3b3b3]">01</td>
+                                <td class="font-medium">ENTENDA: O CRJ NÃO É FAVOR — É DIREITO</td>
+                                <td class="text-right text-sm text-[#b3b3b3]">4:12</td>
+                            </tr>
+                            <tr onclick="playTrack(2, 'COMO ENTRAR E COMEÇAR')" class="track-row cursor-pointer h-16">
+                                <td class="pl-4 font-medium text-[#b3b3b3]">02</td>
+                                <td class="font-medium">COMO ENTRAR E COMEÇAR (E O QUE DEVE ACONTECER)</td>
+                                <td class="text-right text-sm text-[#b3b3b3]">3:45</td>
+                            </tr>
+                            <tr onclick="playTrack(3, 'O QUE VOCÊ PODE FAZER NO CRJ')" class="track-row cursor-pointer h-16">
+                                <td class="pl-4 font-medium text-[#b3b3b3]">03</td>
+                                <td class="font-medium">O QUE VOCÊ PODE FAZER NO CRJ</td>
+                                <td class="text-right text-sm text-[#b3b3b3]">5:03</td>
+                            </tr>
+                            <tr onclick="playTrack(4, 'GESTÃO PARTICIPATIVA')" class="track-row cursor-pointer h-16">
+                                <td class="pl-4 font-medium text-[#b3b3b3]">04</td>
+                                <td class="font-medium">O PONTO MAIS IMPORTANTE: GESTÃO PARTICIPATIVA</td>
+                                <td class="text-right text-sm text-[#b3b3b3]">4:30</td>
+                            </tr>
+                            <tr onclick="playTrack(5, 'PASSO A PASSO PRA PARTICIPAR')" class="track-row cursor-pointer h-16">
+                                <td class="pl-4 font-medium text-[#b3b3b3]">05</td>
+                                <td class="font-medium">COMO PARTICIPAR DE VERDADE (PASSO A PASSO)</td>
+                                <td class="text-right text-sm text-[#b3b3b3]">3:58</td>
+                            </tr>
+                            <tr onclick="playTrack(6, 'COBRAR TRANSPARÊNCIA')" class="track-row cursor-pointer h-16">
+                                <td class="pl-4 font-medium text-[#b3b3b3]">06</td>
+                                <td class="font-medium">COMO COBRAR TRANSPARÊNCIA</td>
+                                <td class="text-right text-sm text-[#b3b3b3]">2:55</td>
+                            </tr>
+                            <tr onclick="playTrack(7, 'COMO RECLAMAR DO JEITO CERTO')" class="track-row cursor-pointer h-16">
+                                <td class="pl-4 font-medium text-[#b3b3b3]">07</td>
+                                <td class="font-medium">COMO RECLAMAR (DO JEITO CERTO)</td>
+                                <td class="text-right text-sm text-[#b3b3b3]">3:20</td>
+                            </tr>
+                            <tr onclick="playTrack(8, 'O QUE A EQUIPE DEVE AGIR')" class="track-row cursor-pointer h-16">
+                                <td class="pl-4 font-medium text-[#b3b3b3]">08</td>
+                                <td class="font-medium">COMO A EQUIPE DEVE AGIR (E VOCÊ DEVE COBRAR)</td>
+                                <td class="text-right text-sm text-[#b3b3b3]">4:10</td>
+                            </tr>
+                            <tr onclick="playTrack(9, 'QUANDO O CRJ ESTÁ ERRADO')" class="track-row cursor-pointer h-16">
+                                <td class="pl-4 font-medium text-[#b3b3b3]">09</td>
+                                <td class="font-medium">QUANDO O CRJ ESTÁ FUNCIONANDO ERRADO?</td>
+                                <td class="text-right text-sm text-[#b3b3b3]">3:15</td>
+                            </tr>
+                            <tr onclick="playTrack(10, 'RESUMO FINAL')" class="track-row cursor-pointer h-16">
+                                <td class="pl-4 font-medium text-[#b3b3b3]">10</td>
+                                <td class="font-medium">RESUMO FINAL (frase forte)</td>
+                                <td class="text-right text-sm text-[#b3b3b3]">5:40</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- CONTEÚDO DETALHADO DOS EPISÓDIOS -->
+                <div class="px-8 pt-16 space-y-20 max-w-3xl">
+
+                    <div id="ep1" class="scroll-mt-20">
+                        <div class="flex gap-6 items-start">
+                            <span class="text-7xl font-black text-[#1DB954]/20">01</span>
+                            <div>
+                                <h2 class="text-3xl font-bold mb-6">ENTENDA: O CRJ NÃO É FAVOR — É DIREITO</h2>
+                                <p class="text-[#b3b3b3] text-lg leading-relaxed">O CRJ existe pra garantir seus direitos, reduzir desigualdade e abrir portas reais.</p>
+                                <p class="font-semibold mt-4">Não é projeto social bonitinho. É política pública.</p>
+                                <p class="mt-6">Você não pede favor. Você participa e cobra.</p>
+                                <div class="mt-8 text-xs bg-[#282828] px-5 py-3 rounded border-l-4 border-[#1DB954]">📌 Tá escrito na Metodologia CRJ (p. 9–27)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="ep2" class="scroll-mt-20">
+                        <div class="flex gap-6 items-start">
+                            <span class="text-7xl font-black text-[#1DB954]/20">02</span>
+                            <div>
+                                <h2 class="text-3xl font-bold mb-6">COMO ENTRAR E COMEÇAR (E O QUE DEVE ACONTECER)</h2>
+                                <p class="text-[#b3b3b3]">Você pode chegar de qualquer jeito:</p>
+                                <ul class="mt-4 space-y-2">
+                                    <li class="flex gap-3">• Por conta própria (demanda espontânea)</li>
+                                    <li class="flex gap-3">• Indicado pela escola ou CRAS</li>
+                                </ul>
+                                <p class="font-semibold mt-8">OBRIGATÓRIO: Acolhimento</p>
+                                <p class="text-[#b3b3b3]">Quando você chega, eles TEM que te ouvir, entender sua vida e te orientar.</p>
+                                <p class="mt-6 text-red-400">Se não fizerem isso, reclame na hora. É seu direito.</p>
+                                <div class="mt-8 text-xs bg-[#282828] px-5 py-3 rounded border-l-4 border-[#1DB954]">📌 Metodologia → Acesso e Acolhimento (p. 44)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="ep3" class="scroll-mt-20">
+                        <div class="flex gap-6 items-start">
+                            <span class="text-7xl font-black text-[#1DB954]/20">03</span>
+                            <div>
+                                <h2 class="text-3xl font-bold mb-6">O QUE VOCÊ PODE FAZER NO CRJ</h2>
+                                <div class="grid grid-cols-2 gap-8 text-lg">
+                                    <div>🟢 <strong>USAR O ESPAÇO</strong><br>Computador, equipamentos, salas — tudo de graça.</div>
+                                    <div>🔵 <strong>PARTICIPAR</strong><br>Oficinas, eventos, cursos.</div>
+                                    <div>🟣 <strong>CONSTRUIR SUA VIDA</strong><br>PVida e PTrampo.</div>
+                                    <div>🔴 <strong>CRESCER E LIDERAR</strong><br>Criar projetos e representar outros jovens.</div>
+                                </div>
+                                <div class="mt-10 text-xs bg-[#282828] px-5 py-3 rounded border-l-4 border-[#1DB954]">📌 Tudo isso tá na Metodologia (p. 49–57)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="ep4" class="scroll-mt-20">
+                        <div class="flex gap-6 items-start">
+                            <span class="text-7xl font-black text-[#1DB954]/20">04</span>
+                            <div class="flex-1">
+                                <h2 class="text-3xl font-bold mb-6">O PONTO MAIS IMPORTANTE: GESTÃO PARTICIPATIVA</h2>
+                                <div class="bg-[#282828] p-10 rounded-2xl text-center">
+                                    <p class="text-4xl font-bold">Existe um espaço só pra <span class="text-[#1DB954]">VOCÊ</span> decidir como o CRJ funciona.</p>
+                                    <p class="mt-6 text-2xl">GRUPO GESTOR LOCAL</p>
+                                    <p class="mt-8 text-[#b3b3b3]">É o coração do CRJ. Se você não participa, o lugar perde o sentido.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="ep5" class="scroll-mt-20">
+                        <div class="flex gap-6 items-start">
+                            <span class="text-7xl font-black text-[#1DB954]/20">05</span>
+                            <div>
+                                <h2 class="text-3xl font-bold mb-6">COMO PARTICIPAR DE VERDADE (PASSO A PASSO)</h2>
+                                <div class="space-y-10">
+                                    <div class="flex gap-6"><span class="font-black text-4xl text-[#1DB954]">01</span><div><strong>SE ENVOLVER</strong><br>Frequenta tudo.</div></div>
+                                    <div class="flex gap-6"><span class="font-black text-4xl text-[#1DB954]">02</span><div><strong>IDENTIFICAR PROBLEMAS</strong><br>Anote o que falta.</div></div>
+                                    <div class="flex gap-6"><span class="font-black text-4xl text-[#1DB954]">03</span><div><strong>LEVAR PRO GRUPO GESTOR</strong><br>Fale sua ideia.</div></div>
+                                    <div class="flex gap-6"><span class="font-black text-4xl text-[#1DB954]">04</span><div><strong>COBRAR RESPOSTA</strong><br>Eles têm que mudar.</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Episódios 6 a 10 seguem o mesmo padrão (mantive compacto para não ficar gigante) -->
+                    <div id="ep6" class="scroll-mt-20">
+                        <div class="flex gap-6 items-start"><span class="text-7xl font-black text-[#1DB954]/20">06</span><div><h2 class="text-3xl font-bold mb-6">COMO COBRAR TRANSPARÊNCIA</h2><p class="text-[#b3b3b3]">Dinheiro, ações, prestação de contas — tudo tem que ser mostrado.</p></div></div>
+                    </div>
+                    <div id="ep7" class="scroll-mt-20">
+                        <div class="flex gap-6 items-start"><span class="text-7xl font-black text-[#1DB954]/20">07</span><div><h2 class="text-3xl font-bold mb-6">COMO RECLAMAR (DO JEITO CERTO)</h2><ol class="list-decimal pl-6 space-y-3"><li>Fala com a equipe</li><li>Leva pro Grupo Gestor</li><li>Preenche avaliação</li><li>Denúncia externa se precisar</li></ol></div></div>
+                    </div>
+                    <div id="ep8" class="scroll-mt-20">
+                        <div class="flex gap-6 items-start"><span class="text-7xl font-black text-[#1DB954]/20">08</span><div><h2 class="text-3xl font-bold mb-6">COMO A EQUIPE DEVE AGIR</h2><p class="text-[#1DB954]">✅ Escutar • Resolver • Ajustar • Prestar contas</p></div></div>
+                    </div>
+                    <div id="ep9" class="scroll-mt-20">
+                        <div class="flex gap-6 items-start"><span class="text-7xl font-black text-[#1DB954]/20">09</span><div><h2 class="text-3xl font-bold mb-6">QUANDO O CRJ ESTÁ ERRADO?</h2><p class="text-red-400">Sem grupo gestor ativo, sem transparência, sem escuta = contra a metodologia.</p></div></div>
+                    </div>
+                    <div id="ep10" class="scroll-mt-20">
+                        <div class="flex gap-6 items-start"><span class="text-7xl font-black text-[#1DB954]/20">10</span>
+                            <div class="text-center flex-1">
+                                <h2 class="text-4xl font-bold">RESUMO FINAL</h2>
+                                <p class="text-4xl mt-12 font-bold leading-tight">Você não é só usuário.<br>Você é parte da gestão.</p>
+                                <div class="mt-16 text-4xl font-bold">"Se você não participa, alguém decide por você.<br><span class="text-[#1DB954]">Se você participa, o CRJ muda."</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Crédito final -->
+                <div class="px-8 py-20 text-center text-xs text-[#b3b3b3]">
+                    DESENVOLVIDO PELA ARTICULAÇÃO • Copie esse arquivo e leve pro CRJ
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTTOM PLAYER -->
+    <div id="player" class="bottom-player fixed bottom-0 left-0 right-0 h-20 bg-[#181818] border-t border-white/10 flex items-center px-6 z-50">
+        <div class="flex-1 flex items-center gap-4">
+            <div id="player-cover" class="w-12 h-12 bg-[#1DB954] rounded-md flex items-center justify-center text-3xl">🔥</div>
+            <div>
+                <div id="player-title" class="font-medium">GUIA DO JOVEM - CRJ</div>
+                <div id="player-subtitle" class="text-xs text-[#b3b3b3]">Clique em um episódio</div>
+            </div>
+        </div>
+
+        <div class="flex-1 flex flex-col items-center gap-2">
+            <div class="flex items-center gap-8 text-2xl">
+                <button onclick="prevTrack()" class="hover:text-[#1DB954]">⤆</button>
+                <button onclick="togglePlay()" id="play-btn" class="text-4xl">▶</button>
+                <button onclick="nextTrack()" class="hover:text-[#1DB954]">⤇</button>
+            </div>
+            <div class="w-96 bg-white/20 h-1 rounded-full overflow-hidden">
+                <div id="progress" class="progress-bar"></div>
+            </div>
+        </div>
+
+        <div class="flex-1 flex justify-end items-center gap-4 text-[#b3b3b3]">
+            <span id="current-time" class="text-xs font-mono">0:00</span>
+            <span class="text-xs">•</span>
+            <span class="text-xs font-mono">10:00</span>
+        </div>
+    </div>
+
+    <script>
+        let currentTrack = 0;
+        const tracks = [
+            {id:1, title:"ENTENDA: O CRJ NÃO É FAVOR — É DIREITO", ep:"ep1"},
+            {id:2, title:"COMO ENTRAR E COMEÇAR", ep:"ep2"},
+            {id:3, title:"O QUE VOCÊ PODE FAZER NO CRJ", ep:"ep3"},
+            {id:4, title:"GESTÃO PARTICIPATIVA", ep:"ep4"},
+            {id:5, title:"PASSO A PASSO PRA PARTICIPAR", ep:"ep5"},
+            {id:6, title:"COBRAR TRANSPARÊNCIA", ep:"ep6"},
+            {id:7, title:"COMO RECLAMAR DO JEITO CERTO", ep:"ep7"},
+            {id:8, title:"COMO A EQUIPE DEVE AGIR", ep:"ep8"},
+            {id:9, title:"QUANDO O CRJ ESTÁ ERRADO", ep:"ep9"},
+            {id:10, title:"RESUMO FINAL", ep:"ep10"}
+        ];
+
+        function playTrack(num, title) {
+            currentTrack = num - 1;
+            document.getElementById('player-title').textContent = title;
+            document.getElementById('player-subtitle').textContent = "Episódio " + num;
+            document.getElementById('play-btn').innerHTML = '❚❚';
+            
+            // Scroll para o episódio
+            const target = document.getElementById(tracks[currentTrack].ep);
+            if (target) target.scrollIntoView({ behavior: "smooth" });
+        }
+
+        function togglePlay() {
+            const btn = document.getElementById('play-btn');
+            if (btn.innerHTML === '▶') {
+                btn.innerHTML = '❚❚';
+            } else {
+                btn.innerHTML = '▶';
+            }
+        }
+
+        function prevTrack() {
+            if (currentTrack > 0) {
+                currentTrack--;
+                playTrack(currentTrack + 1, tracks[currentTrack].title);
+            }
+        }
+
+        function nextTrack() {
+            if (currentTrack < tracks.length - 1) {
+                currentTrack++;
+                playTrack(currentTrack + 1, tracks[currentTrack].title);
+            }
+        }
+
+        function playAll() {
+            playTrack(1, tracks[0].title);
+        }
+
+        function scrollToTop() {
+            document.getElementById('main-scroll').scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Tailwind ready
+        console.log('%c🎧 Guia do Jovem - CRJ carregado no estilo Spotify', 'color:#1DB954; font-family:monospace');
+    </script>
+</body>
+</html>
